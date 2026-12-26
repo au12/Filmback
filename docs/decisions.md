@@ -17,7 +17,9 @@ What holds for every Filmback. Each camera's own `AGENTS.md` repeats what it nee
 - Every change has a reason that somebody can check. It is written down in [Matching](matching.md), with how sure we are.
 - Films have their real names. The names belong to their owners, and every page says so.
 - Cartridges are honest replicas of the real ones, a bow to them. The letters are our own (Barlow), never a copy of a logo or a scan of a label.
-- Tri-X 400 is Adam's own recipe, by eye. It isn't matched anew without asking him.
+- Tri-X 400 is Adam's own recipe, by eye. It isn't matched anew without asking him. On 2026-12-26 he saw it beside one made from Kodak's data, and kept his.
+- **What a film's look is:** a color negative is a neutral lab scan with a little of a paper print in it, a slide is seen on a light table, Vision3 500T is its cinema print, black and white is developed as the maker says. Decided by the five experts of v0.2.0, by vote.
+- Films may be alike if the real ones are. Nothing is made up to tell them apart.
 - Halation is light, added before the film. Grain is random, comes last, and every photo has its own.
 - A film's file name has eight letters at most before the dot.
 

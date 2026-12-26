@@ -42,7 +42,8 @@ except films.Wrong as e:
 good = b"NAME Test\nSAT 90\nCURVE 0 0 255 255\n"
 check(not films.mistakes(good), "a good recipe passes")
 for wrong in (b"SAT 90\n", good + b"SATT 90\n", good + b"GRAIN 101\n", good + b"LABEL 26\n", good + b"SAT 80\n", good + b"HUE_SAT 1 2 3\n",
-              b"NAME Test\nCURVE 0 0 90 90 80 80\n", b"NAME Test\nCURVE 0 0 9\n", b"NAME Test\nWB SUN\n", b"NAME T\xc3\xa9st\n", b"NAME A name with too many letters\n", good + b"GRAIN x\n"):
+              b"NAME Test\nCURVE 0 0 90 90 80 80\n", b"NAME Test\nCURVE 0 0 9\n", b"NAME Test\nWB SUN\n", b"NAME T\xc3\xa9st\n", b"NAME A name with too many letters\n", good + b"GRAIN x\n",
+              good + b"LAYERS 100 0 0 0 100 0 0 0\n", good + b"LAYERS 100 0 0 -50 60 0 0 0 100\n"):
     check(films.mistakes(wrong), f"a mistake is found: {wrong!r}")
 check(films.look_of(good) == films.look_of(good + b"DESC Words # and a remark\n") != films.look_of(good + b"SHARP 1\n"), "what can be seen, and what can't")
 check(films.cksum(b"123456789") == "930766865 9", "cksum")

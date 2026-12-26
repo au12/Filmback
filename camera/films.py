@@ -42,7 +42,7 @@ OTHERS = {"ORDER.TXT", "LICENSE.md", "SHIPPED.TXT", "look/PATCHES.CSV"}
 WORDS = {"NAME": 19, "DESC": 55, "MAKER": 19, "WORDS": 15}
 ONE_OF = {"KIND": "NEGATIVE SLIDE BW CINE", "WB": "AS_SHOT DAYLIGHT SHADE CLOUDY TUNGSTEN FLUORESCENT FLASH"}
 NUMBERS = {"ISO": (1, 1, 12800), "ACCENT": (3, 0, 255), "ACCENT2": (3, 0, 255), "ACCENT3": (3, 0, 255), "LABEL": (1, 0, 25),
-           "EXPOSURE": (1, -3, 3), "CONTRAST": (1, 40, 200), "MIX": (9, -200, 300), "FADE": (2, -50, 100), "SAT": (1, 0, 400),
+           "EXPOSURE": (1, -3, 3), "CONTRAST": (1, 40, 200), "LAYERS": (9, -200, 300), "MIX": (9, -200, 300), "FADE": (2, -50, 100), "SAT": (1, 0, 400),
            "HUE_SAT": (6, 0, 400), "HUE_ROT": (6, -120, 120), "HUE_LUM": (6, 0, 400), "SPLIT_SH": (3, -255, 255), "SPLIT_HI": (3, -255, 255),
            "BW": (3, -200, 300), "HALATION": (3, 0, 400), "HAL_TINT": (3, 0, 255), "GRAIN": (1, 0, 100), "GRAIN_SIZE": (1, 0, 100), "SHARP": (1, 0, 100)}
 CURVES = {"CURVE", "CURVE_R", "CURVE_G", "CURVE_B"}
@@ -106,6 +106,8 @@ def mistakes(text):
             count, low, high = NUMBERS[key]
             if len(v) != count or min(v) < low or max(v) > high:
                 say(f"{count} from {low} to {high}")
+            elif count == 9 and min(sum(v[i:i + 3]) for i in (0, 3, 6)) < 20:
+                say("each row of three has to add up to 20 or more")
             elif key == "HALATION" and (v[1] > 254 or not 1 <= v[2] <= 41):
                 say("a threshold up to 254, a radius from 1 to 41")
         else:

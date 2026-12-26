@@ -20,7 +20,8 @@ The quickest way to make one is the [Film Lab](https://au12.github.io/Filmback-5
 | `CONTRAST` | 40 to 200 | of the base print; 100 is normal |
 | `CURVE` | pairs, 0 to 255 | in, out, in, out ... up to 20 pairs. A straight line changes nothing |
 | `CURVE_R` `CURVE_G` `CURVE_B` | the same | for one color, after the common curve |
-| `MIX` | nine, in percent | how much of red, green and blue goes into red, then into green, then into blue. Film layers see a bit of each other's color. Each row is brought to 100 |
+| `LAYERS` | nine, in percent | how much red, green and blue light the film's red layer sees, then its green one, then its blue one. A row that adds up to more or less than 100 is brought there, so gray stays gray. Black and white has `BW` instead |
+| `MIX` | nine, in percent | the same on the print, once the light has become one: how much of red, green and blue goes into red, then into green, then into blue. Each row is brought to 100 |
 | `FADE` | two, -50 to 100 | how much color goes away in the deepest shadows and in the brightest light, in percent. 41 and 55 if left out |
 | `SAT` | 0 to 400 | how much color, in percent |
 | `HUE_SAT` | six, 0 to 400 | the same for reds, yellows, greens, cyans, blues, magentas |
@@ -43,14 +44,16 @@ The camera develops a photo in these steps:
 
 1. The raw becomes light, in the same colors on every camera. Hot pixels and color noise go.
 2. `HALATION` is added to the light, wherever a lamp or a window is.
-3. For black and white, `BW` mixes the three colors of light into one.
+3. `LAYERS`: how much of each color of that light the film's three layers see. For black and white, `BW` mixes it into one instead.
 4. The light becomes a plain print, as hard or soft as `CONTRAST` says.
-5. `MIX`: what the film's layers see of each other's colors.
+5. `MIX`: the same on the print. It is what the layers do to each other.
 6. `EXPOSURE`, `CURVE`, then a curve for each color.
 7. `HUE_SAT`, `HUE_ROT`, `HUE_LUM`: each hue for itself. Then `SAT`, the two tints, and `FADE`.
 8. `SHARP` and `GRAIN`, on the finished print.
 
 Steps 3 to 7 are baked into a table of 17 x 17 x 17 colors, so they cost the camera nothing per photo, however much there is in them.
+
+**`LAYERS` or `MIX`?** In a film, the layer for red also sees some green light, and the other layers overlap as well. That happens to the light, before the film has made tones of it, and `LAYERS` does the same. `MIX` comes later, on the tones of the print: it stands for what the layers and their dyes do to each other. For a color film, begin with `LAYERS`, then `MIX` and the curves. The hue words are for what is left.
 
 ## A new word
 
