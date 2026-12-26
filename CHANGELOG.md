@@ -10,7 +10,7 @@ Every film but Tri-X 400 has a new recipe. Five experts worked the films out fro
 - **`LAYERS`, a new word for recipes:** how much red, green and blue light each layer of a film sees, before the light becomes a print. The eight color negatives and CineStill 800T use it. A camera has to know the word: Filmback after 0.5.0 on the EOS 5D and after 0.1.0 on the EOS R.
 
 ### Changed
-- **Color negatives look like a neutral lab scan of the film.** Portra 400 came a good third closer to a color chart that a lab has scanned. Leaves are a natural green, and skin is less yellow.
+- **Color negatives look like a neutral lab scan of the film.** Portra 400 came a good third closer to a color chart that a lab has scanned. Yellows have lost their green tint, and leaves are a little more olive.
 - **Slides are as colorful as Fujifilm measured them.** Provia 100F is four times closer to Fujifilm's own numbers, Velvia 50 three times. Kodachrome 64 and Ektachrome E100 follow the same way; for those two nobody has published a measurement.
 - **Vision3 500T is now the print that a cinema shows,** with deep blacks and rich color. It was a flat scan.
 - **CineStill 800T has neutral shadows.** The data shows no teal in them.
