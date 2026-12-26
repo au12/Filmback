@@ -7,4 +7,5 @@
 
 ## Shipped
 
+- **v0.1.1** Colors for *Plain* without white squares in black.
 - **v0.1.0** The films as they were in Filmback for the 5D 0.5.0.
