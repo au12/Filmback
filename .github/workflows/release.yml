@@ -1,0 +1,37 @@
+name: Release
+
+# A new VERSION on main becomes a tag and a release. Nothing runs on other pushes or on pull requests.
+on:
+  push:
+    branches: [main]
+    paths: ['VERSION']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Check and release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-tags: true
+          fetch-depth: 0
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-numpy python3-pil
+      - run: /usr/bin/python3 tools/check.py
+      - name: Tag and release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v="$(tr -d '[:space:]' < VERSION)"
+          if [ "$GITHUB_REF" != refs/heads/main ] || git rev-parse -q --verify "refs/tags/v$v"; then echo "v$v: nothing to release"; exit 0; fi
+          awk -v h="## v$v " 'index($0, h) == 1 { on = 1; next } on && /^## v/ { exit } on' CHANGELOG.md > notes.md
+          pre=()
+          case "$v" in 0.*) pre=(--prerelease) ;; esac
+          gh release create "v$v" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md "${pre[@]}"
