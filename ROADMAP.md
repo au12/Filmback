@@ -8,6 +8,7 @@
 
 ## Shipped
 
+- **v0.2.1** The films from before v0.2.0 again.
 - **v0.2.0** New recipes for 19 films, from data sheets and measurements. The word `LAYERS`.
 - **v0.1.1** Colors for *Plain* without white squares in black.
 - **v0.1.0** The films as they were in Filmback for the 5D 0.5.0.

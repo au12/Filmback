@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1 — 2026-12-27
+
+The films from before v0.2.0 are back, number for number. Adam compared both and likes the old ones better: in v0.2.0 the films had become too much alike. No camera ever used v0.2.0.
+
+`LAYERS` stays as a word for recipes. No film uses it at the moment.
+
 ## v0.2.0 — 2026-12-26
 
 Every film but Tri-X 400 has a new recipe. Five experts worked the films out from the makers' data sheets, set them against the few measurements of real film that can be found, and checked each other. [Matching](https://github.com/au12/Filmback/blob/main/docs/matching.md) says for each film what it rests on and how sure that is.
