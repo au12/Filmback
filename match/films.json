@@ -1,0 +1,23 @@
+{
+  "about": "One card for each color film: what match.py has to know. docs/new-film.md says how to fill one in.",
+  "kinds": {
+    "negative": ["PORTR400", "GOLD200", "PORTR160", "PORTR800", "ULTRAMAX", "EKTAR100", "PRO400H", "SUPERIA4", "VISION5"],
+    "slide": ["KODACHRM", "EKTACHR", "PROVIA", "VELVIA50"]
+  },
+  "films": {
+    "PORTR400": {"data": "kodak-portra-400", "hold": 0.78, "strength": 1.5},
+    "PORTR160": {"data": "kodak-portra-160", "hold": 0.70, "strength": 1.5},
+    "PORTR800": {"data": "kodak-portra-800", "hold": 0.82, "strength": 2.0, "why": "Adam chose it: 1.5 is hard to see"},
+    "GOLD200": {"data": "kodak-gold-200", "hold": 0.76, "strength": 2.0, "why": "Adam chose it: 1.5 is hard to see"},
+    "ULTRAMAX": {"data": "kodak-ultramax-400", "hold": 1.02, "strength": 1.5},
+    "EKTAR100": {"data": "kodak-ektar-100", "hold": 0.95, "strength": 1.5},
+    "PRO400H": {"data": "fujifilm-pro-400h", "hold": 0.60, "strength": 1.5},
+    "SUPERIA4": {"data": "fujifilm-superia-400", "hold": 0.55, "strength": 1.5, "keep_color": 1.0, "why": "people remember its punch, and that it holds back so little is an estimate"},
+    "CINE800T": {"data": "kodak-vision3-500t", "hold": 0.80, "strength": 1.5, "light": "TUNGSTEN"},
+    "VISION5": {"data": "kodak-vision3-500t", "hold": 0.60, "strength": 1.5, "light": "TUNGSTEN"},
+    "KODACHRM": {"data": "kodak-kodachrome-64", "hold": 1.0, "strength": 1.5},
+    "EKTACHR": {"data": "kodak-ektachrome-e100", "hold": 1.0, "strength": 1.5},
+    "PROVIA": {"data": "fujifilm-provia-100f", "hold": 1.0, "strength": 1.5, "keep_color": 0.5, "why": "people remember it as calm beside Velvia, not as dull"},
+    "VELVIA50": {"data": "fujifilm-velvia-50", "hold": 1.0, "strength": 1.5}
+  }
+}

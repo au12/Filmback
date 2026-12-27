@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.3.0 — 2026-12-27
+
+The 14 color films keep the look they had, and get the chemistry of the real film underneath: which colors each of its layers sees, how far that spills into the next one, how the layers hold each other back. What sets a film apart from the others is one and a half times as strong as calculated. Adam chose that from four versions of every film.
+
+**What you will notice:** the films are further apart than ever. Kodachrome's skies lean toward teal, UltraMax is louder, Portra 160 quieter, Velvia's leaves glow. Contrast, grays and grain are as before. So are all black and white films, Adam's Tri-X 400 included.
+
+### Added
+- **[A new film](https://github.com/au12/Filmback/blob/main/docs/new-film.md):** the rules by which these recipes were made, step by step, so that the next film comes out the same way.
+- **`match/`,** the program that follows those rules, with the film data it needs. `make match` checks that it still gives the recipes in `films/`.
+
+### Changed
+- **14 color films.** They use the word `LAYERS`. A camera has to know it: Filmback after 0.5.0 on the EOS 5D and after 0.1.0 on the EOS R.
+- **Gold 200 and Portra 800** have twice the calculated strength, because one and a half times is hard to see there.
+
 ## v0.2.1 — 2026-12-27
 
 The films from before v0.2.0 are back, number for number. Adam compared both and likes the old ones better: in v0.2.0 the films had become too much alike. No camera ever used v0.2.0.

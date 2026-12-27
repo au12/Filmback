@@ -13,7 +13,8 @@ What holds for every Filmback. Each camera's own `AGENTS.md` repeats what it nee
 ## The films
 
 - **The film as people remember it, on its real chemistry.** Adam, 2026-12-27: less a table that is exact, more a romantic version of the film, with its real color and cross sensitivities underneath. And the same on every camera.
-- **Every film has a character of its own.** v0.2.0 followed data sheets and lab scans closely, and the films became too much alike. Adam put the old ones back. A new recipe may not bring films closer to each other.
+- **Every film has a character of its own.** v0.2.0 followed data sheets and lab scans closely, and the films became too much alike. Adam put the old ones back. Since v0.3.0 each color film has the look it had, and on top of it, one and a half times as strong as calculated, what sets the real film apart from its kind. Films are further apart now than ever before.
+- **A new film follows the same rules,** so that it comes out like the others: [A new film](new-film.md). Adam asked for that on the same day.
 - One recipe for all cameras. If a film looks wrong on one camera, that camera's colors, brightness or noise is what gets fixed.
 - Every change has a reason that somebody can check. It is written down in [Matching](matching.md), with how sure we are.
 - Films have their real names. The names belong to their owners, and every page says so.

@@ -2,10 +2,13 @@
 
 **The goal:** each film as people remember it, built on what the real one does: its color and cross sensitivities, tones, grain and halation. Every film with a character of its own, and the same on every camera.
 
-Read `docs/decisions.md` and `docs/matching.md` first. Films are changed here and nowhere else; the cameras' tests fail on a film that was changed there.
+Read `docs/decisions.md` and `docs/matching.md` first, and **`docs/new-film.md` before you add or change a color film.** Films are changed here and nowhere else; the cameras' tests fail on a film that was changed there.
 
 ## Rules
 
+- **A color film is made by the rules in `docs/new-film.md`,** with `match/match.py`, never by hand in `films/`. The strength is 1.5. Adam wants every new film to come out like the ones he chose on 2026-12-27.
+- `kinds` in `match/films.json` is fixed. A new film isn't added to it, or all the others would change.
+- From spektrafilm and Film Lab only data, never a program.
 - A changed film needs evidence, and a line in `docs/matching.md` that says what it was matched to and how sure that is. Never call something measured that was fitted by eye.
 - **Tri-X 400 is Adam's own recipe.** Don't change it without asking him.
 - **Adam sees examples before a changed film is pushed,** to here or to a camera: the same photos, before and after. Nothing goes out until he has said yes. His word, 2026-12-27.
@@ -19,6 +22,7 @@ Read `docs/decisions.md` and `docs/matching.md` first. Films are changed here an
 
     make look CAMERAS="../filmback-5dc ../filmback-eosr"     # after make host in each
     make test
+    make match       # after a change to match/ or to a color film: do the rules still give the recipes?
 
 Then a new `VERSION` with its section in `CHANGELOG.md`, on `main`. Every camera's `films.yml` finds it within a week; start it by hand to have the pull requests at once. In the changelog, keep each paragraph and each bullet on one line.
 

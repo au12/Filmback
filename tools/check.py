@@ -5,6 +5,7 @@
 
 GPL-2.0-or-later. Part of Filmback.
 """
+import json
 import os
 import re
 import subprocess
@@ -52,6 +53,18 @@ if names:
     d = films.distance([[50, 2.6772, -79.7751], [50, 2.5, 0], [2.0776, .0795, -1.135], [6.7747, -.2908, -2.4247]], [[50, 0, -82.7485], [73, 25, -18], [.9033, -.0636, -.5514], [5.8714, -.0985, -2.2286]])
     check(all(abs(x - y) < 1e-4 for x, y in zip(d, [2.0425, 27.1492, .9082, .6377])), f"CIEDE2000: {d}")
     check(all(len(films.colors(films.FILMS, f)[1]) == 192 for f in names) and len(films.patches()[0]) == 192, "192 colors each")
+
+with open(os.path.join(ROOT, "match", "films.json"), encoding="utf-8") as f:
+    cards = json.load(f)["films"]
+for f in names:
+    words = {k: v for _, k, v in films.lines(films.read(os.path.join(films.FILMS, f)))}
+    if words.get("KIND", "BW") != "BW":
+        check(f[:-4] in cards, f"match/films.json has a card for {f}")
+        check("LAYERS" in words, f"{f} says what its layers see")
+for name, card in cards.items():
+    check(name + ".FLM" in names, f"match/films.json: {name} is a film")
+    check(os.path.exists(os.path.join(ROOT, "match", "data", card["data"] + ".json")), f"match/data/{card['data']}.json is there")
+    check("tones" in card or os.path.exists(os.path.join(ROOT, "match", "look", name + ".FLM")), f"{name} has a look to begin with")
 
 version = text("VERSION").strip()
 check(re.search(rf"(?m)^## v{re.escape(version)} — 20\d\d-\d\d-\d\d$", text("CHANGELOG.md")), f"the changelog has v{version}")

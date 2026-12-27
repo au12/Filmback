@@ -8,6 +8,7 @@
 
 ## Shipped
 
+- **v0.3.0** The chemistry of the real films under the looks of v0.1, and the rules for new films.
 - **v0.2.1** The films from before v0.2.0 again.
 - **v0.2.0** New recipes for 19 films, from data sheets and measurements. The word `LAYERS`.
 - **v0.1.1** Colors for *Plain* without white squares in black.
