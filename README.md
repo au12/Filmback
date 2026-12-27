@@ -42,7 +42,7 @@ A camera takes a film as it is. If one looks wrong on only one camera, that came
 
 One web page for all cameras. Drop raws from the 5D and the EOS R on it, or JPEGs from anything, and take the prints: a raw gets the print that its own camera would make, dot for dot. Make a film of your own and see it on your camera's screen. Try the EOS R's Filmback. Your photos stay on your device.
 
-It isn't online yet: [how to open it](docs/film-lab.md). The 5D's own page still is: [au12.github.io/Filmback-5DC](https://au12.github.io/Filmback-5DC/).
+**[au12.github.io/Filmback](https://au12.github.io/Filmback/)**, and [what it does](docs/film-lab.md).
 
 ## License
 

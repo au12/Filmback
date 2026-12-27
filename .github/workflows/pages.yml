@@ -1,7 +1,7 @@
 name: Film Lab
 
 # The web page for all cameras, https://au12.github.io/Filmback/
-# By hand: it goes online when Adam says so. It needs Settings, Pages, Source: GitHub Actions.
+# By hand, after `lab/cameras.py take` or a change to the page. It needs Settings, Pages, Source: GitHub Actions.
 # The cameras' engines are the commits in lab/cameras.json, tested here once more.
 on:
   workflow_dispatch:

@@ -2,7 +2,9 @@
 
 A web page for a computer or a phone, one for all cameras that have a Filmback. It runs the cameras' own engines in your browser. Nothing is uploaded: your photos never leave your device.
 
-It isn't online yet. Until then, with the cameras' repositories beside this one:
+**[au12.github.io/Filmback](https://au12.github.io/Filmback/)**
+
+To have it on your own computer, with the cameras' repositories beside this one:
 
 ```sh
 make -C ../filmback-5dc lab
