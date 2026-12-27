@@ -80,7 +80,7 @@ It develops much quicker than a camera would. The 5D's Filmback can't be tried t
 | In a camera's `build/lab` | |
 |---|---|
 | `engine.wasm` | its engine, answering in the words below |
-| `camera.json` | its name, the models whose raws it reads, the sizes of its prints, how long it takes, and which words of a recipe need which version |
+| `camera.json` | its name, the models whose raws it reads, the sizes of its prints in the order of the engine's numbers, how long each takes, and which words of a recipe need which version |
 | `screen.js`, `screen.css` | its screen and its buttons for the page. What such a screen has to do is at the top of the EOS R's |
 
 **Which version goes online** is in `lab/cameras.json`: one commit of each camera, the checksum of its engine, and the release that makes the same prints, if there is one. `lab/cameras.py take` writes it down, but only from a clean commit that is on the camera's `main`. `lab/cameras.py fetch` builds exactly that, and `make site PINNED=1` stops if the engine isn't the one that was tried, byte for byte.

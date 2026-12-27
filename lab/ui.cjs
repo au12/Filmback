@@ -43,6 +43,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fbui-"));
   { const size = (f) => { try { return fs.statSync(path.join(site, f || "index.html")).size; } catch { return 0; } }, first = [...new Set(asked)].filter((f) => !/^photos\//.test(f)); check(first.reduce((n, f) => n + size(f), 0) < 700000 && !first.some((f) => /eosr/.test(f)), "the page comes quickly: only the camera that is needed", [first.reduce((n, f) => n + size(f), 0), first.filter((f) => /cameras/.test(f))]); }
   check(await text(p, "#same") === "Same colors. At most 4368 x 2912." && await p.locator("#set-size").isHidden(), "printed like a 5D, unless one says otherwise", await text(p, "#same"));
   await p.click("#set-like button:has-text('EOS R')"); await settle(p, 1200); check(await text(p, "#same") === "Same colors. At most 6720 x 4480, finer grain." && await p.locator("#set-size").isVisible(), "or like an EOS R", await text(p, "#same"));
+  check((await p.locator("#set-size button").allTextContents()).join() === "Full,Half,Phone", "in three sizes, the largest first", await text(p, "#set-size"));
   await p.click("#set-like button:has-text('EOS 5D')"); await settle(p);
   check(await color(p, 0) > 8, "in color"); await film(p, "HP5"); await settle(p); check(await color(p, 0) < 1, "and gray on black and white film, the small ones too", await color(p, 0));
   let one = await saved(p, () => p.click("#print-go")); check(/Cat HP5 Plus 400\.jpg$/.test(one) && fs.statSync(one).size > 100000, "one click saves a print", one);

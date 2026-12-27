@@ -59,7 +59,7 @@ def same(job):
     camera, i, film, photo, extra = job
     out = os.path.join(BUILD, f"lab-{camera}{i}.jpg")
     ev, wb, even, stamp, size = extra
-    flags = ["--ev", str(ev / 100), "--stamp", str(stamp)] + ["--wb", "film"] * wb + ["--auto"] * even + ["--phone"] * size
+    flags = ["--ev", str(ev / 100), "--stamp", str(stamp)] + ["--wb", "film"] * wb + ["--auto"] * even + [[], ["--phone"], ["--half"]][size]
     subprocess.run([fbdev[camera], film, photo, out, "--seed", str(i + 1)] + flags, check=True, capture_output=True)
     r = run("node", TEST, "print", SITE, camera, photo, film, out, i + 1, *extra)
     os.remove(out)
@@ -69,9 +69,9 @@ def same(job):
 jobs = []
 for camera, photos in raws.items():
     small, full = photos[:-1], photos[-1]
-    phone = camera == "eosr"
-    jobs += [(camera, i, film, small[i % len(small)], (0, 0, 0, 0, int(phone and i % 3 == 2))) for i, film in enumerate(films)] + [(camera, 50, films[0], full, (0,) * 5)]
-    jobs += [(camera, 60 + i, films[i * 3], small[i], extra) for i, extra in enumerate([(33, 0, 0, 1, 0), (-100, 1, 0, 2, 0), (0, 0, 1, 3, int(phone)), (66, 1, 1, 0, 0)])]
+    sizes = camera == "eosr"          # full, phone and half
+    jobs += [(camera, i, film, small[i % len(small)], (0, 0, 0, 0, i % 3 if sizes else 0)) for i, film in enumerate(films)] + [(camera, 50, films[0], full, (0,) * 5)]
+    jobs += [(camera, 60 + i, films[i * 3], small[i], extra) for i, extra in enumerate([(33, 0, 0, 1, 0), (-100, 1, 0, 2, 0), (0, 0, 1, 3, int(sizes)), (66, 1, 1, 0, 0)])]
 with ThreadPoolExecutor(4) as pool:
     for result in pool.map(same, jobs):
         check(*result)

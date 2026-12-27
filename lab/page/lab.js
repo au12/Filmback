@@ -182,7 +182,7 @@ let photos = samples;
 const own = () => photos !== samples, wanted = () => photos.filter((p) => !p.out && !p.bad);
 
 const plains = new Map();               // the last few plain prints of raws
-const quick = (p) => CAMERAS[p.camera].sizes.length - 1;     // the smallest size its engine makes
+const quick = (p) => CAMERAS[p.camera].sizes.reduce((best, s, i, all) => (s.w < all[best].w ? i : best), 0);     // the smallest size its engine makes
 async function plainOf(p, size = p.raw ? quick(p) : 0) {
   if (!p.raw) { if (!p.file) p.file = await (await fetch(`photos/${p.sample}.jpg`)).blob(); return { blob: p.file, ev: 0 }; }
   const o = { wb: opt.wb, even: opt.even, ev: ev100(p), size }, key = [p.id, plainText(), o.even, o.ev, size].join("|");
@@ -325,6 +325,8 @@ function controls() {
 { const b = el("button", "quiet"); b.id = "all"; b.type = "button"; b.textContent = "The same for all"; b.onclick = () => { photos.forEach((q) => setEv(q, aim.ev)); controls(); }; $("one").append(b); }
 $("darker").onclick = () => lighter(aim, -1); $("lighter").onclick = () => lighter(aim, 1); $("skip").onclick = () => leave(aim);
 
+/* A size is its place in the camera's list, which is the engine's number for it. The largest comes first here. */
+const sizes = Object.values(CAMERAS).map((c) => c.sizes).reduce((a, b) => (b.length > a.length ? b : a)), bySize = sizes.map((s, i) => [i, s.name]).sort((a, b) => sizes[b[0]].w - sizes[a[0]].w);
 const SETTINGS = [
   ["Print like", "like", Object.keys(CAMERAS).map((id) => [id, nameOf(id)])],
   ["White balance", "wb", [[0, "The camera's"], [1, "The film's"]], "For raws. Daylight film turns lamps orange, as it did."],
@@ -332,7 +334,7 @@ const SETTINGS = [
   ["Grain", "grain", [[true, "On"], [false, "Off"]]],
   ["Glow around lights", "glow", [[true, "On"], [false, "Off"]]],
   ["Date", "stamp", [[0, "Off"], [1, "'98 12 24", "d1"], [2, "12 24 '98", "d2"], [3, "98.12.24", "d3"]], "Burned into the corner, as a film camera's date back did."],
-  ["Size", "size", [[0, "Full"], [1, "Phone"]], "Every dot of the raw, or small enough for a phone, as on the camera."],
+  ["Size", "size", bySize, "Every dot of the raw, half as wide, or small enough for a phone, as on the camera."],
   ["Files", "small", [[0, "Finest"], [1, "Smaller"]]],
 ];
 for (const [name, key, choices, about] of SETTINGS) {
