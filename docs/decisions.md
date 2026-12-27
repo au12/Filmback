@@ -37,7 +37,7 @@ What holds for every Filmback. Each camera's own `AGENTS.md` repeats what it nee
 
 ## How alike is alike enough
 
-Distances are CIEDE2000. Portra 160 and Portra 400, two films that people do tell apart, are 2.0 apart on average. A camera may be off from the middle of all cameras by
+Distances are CIEDE2000. Portra 160 and Portra 400, two films that people do tell apart, are 3.4 apart on average, and about 1 is the least that one can see. A camera may be off from the middle of all cameras by
 
 | | |
 |---|---|
