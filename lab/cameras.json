@@ -1,14 +1,14 @@
 {
   "5dc": {
     "repository": "au12/Filmback-5DC",
-    "commit": "ceba68311b76915f59373c5bf09f19674973dd84",
-    "sha256": "d5f82a1782e845cbcdd51b2dfae0b52acf2f723273b759216def1c9f21e45b63",
+    "commit": "781e553d3306d6797c1a3ed5a4733e05c957d98f",
+    "sha256": "8ac895a701f00319da9c604ed0156989667e6300d15d3594f19ce0221b9993c0",
     "release": null
   },
   "eosr": {
     "repository": "au12/Filmback-EOSR",
-    "commit": "f0f9bdc3f88380288581c0b8f4693a81cf381b46",
-    "sha256": "12aeeaf0309725529d7a7da60125694c47cf823bfd7925b2bc89af5676498b29",
+    "commit": "1fa31c5412fb1940ac67cbcc32fd608470585c0b",
+    "sha256": "261f196ae1489f443e7854b164b089430064b3139fce747acd91ceb1c573c627",
     "release": null
   }
 }

@@ -31,7 +31,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "fbui-"));
     let p = await open(1440, 1000); await p.setInputFiles("#pick", files); await ready(p); await film(p, "Tri-X"); await film(p, "Portra 400");
     const cells = p.locator(".cell"); await cells.nth(4).click(); await settle(p); await p.click("#lighter");
     await cells.nth(1).click(); await settle(p); await p.click("#skip"); await cells.nth(4).click(); await settle(p, 6000); await pic(p, "lab-desktop");
-    p = await open(1440, 1000); await film(p, "CineStill"); await p.click("#mode-make"); await p.locator("#tabs button").nth(3).click(); await p.locator(".cell").nth(3).click(); await settle(p, 2500); await pic(p, "lab-make");
+    p = await open(1440, 1000); await film(p, "CineStill 800T"); await p.click("#mode-make"); await p.locator("#tabs button").nth(3).click(); await p.locator(".cell").nth(3).click(); await settle(p, 2500); await pic(p, "lab-make");
     p = await open(1440, 1000); await p.click("#mode-try"); await p.waitForSelector(".cam.open"); await settle(p, 2500); await p.keyboard.press("Enter"); await settle(p, 1500); await p.keyboard.press("Backspace"); await settle(p);
     for (let i = 0; i < 9; i++) { await p.keyboard.press(" "); await settle(p, 900); } await settle(p, 2500); await p.keyboard.press("Backspace"); await settle(p, 4000); await pic(p, "lab-camera");
     p = await open(390, 844, { deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await p.click("#mode-try"); await p.waitForSelector(".cam.open"); await settle(p, 2500); await pic(p, "lab-phone", 85);
