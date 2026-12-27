@@ -19,12 +19,12 @@ You need a camera's repository beside this one, with `make host` run in it, and 
 
 Three curves from the maker's data sheet: what each layer sees (spectral sensitivity), the characteristic curves, the dyes. Look in this order, and write down which it was:
 
-1. [spektrafilm](https://github.com/andreavolpato/spektrafilm) has it: `python3 match/match.py data PROFILE.json fujifilm-c200`. It had Fujicolor C200, Kodak Verita 200D and Vision3 50D, 250D and 200T that no recipe uses yet. **Only its data may be used** (CC BY-SA 4.0), none of its program.
+1. [spektrafilm](https://github.com/andreavolpato/spektrafilm) has it: `python3 match/match.py data PROFILE.json fujifilm-c200`. It had Fujicolor C200 and Vision3 50D, 250D and 200T that no recipe uses yet. **Only its data may be used** (CC BY-SA 4.0), none of its program.
 2. The maker's data sheet: read the curves off and write a file like those in [`match/data`](../match/data).
 3. A curve is missing: take that one from the film's closest relative, and say so in the file. Velvia 50 has its dyes from Velvia 100.
 4. There is no data at all: take the relative's, and don't promise chemistry. In [Matching](matching.md) the film is *by hand*.
 
-A film that turns colors into other colors on purpose (infrared, LomoChrome) doesn't fit these rules. Say so, and talk to Adam first.
+A film that turns colors into other colors on purpose (infrared, LomoChrome) doesn't fit these rules. Say so, and talk to Adam first. Aerochrome and HIE Infrared were made by hand that way: [Matching](matching.md#the-14-films-of-v040).
 
 ### 2. Write down what people remember
 
@@ -110,7 +110,7 @@ The look before the chemistry is in `match/look`, unchanged since v0.1. To chang
 
 ## Black and white
 
-These films have no such card, and the 14 color films are all that Adam has chosen this way. The black and white recipes are as they were before. For a new one, the same idea holds:
+These films have no such card. The black and white recipes are as they were before. For a new one, the same idea holds:
 
 1. The look from what people remember: curve and grain from the closest relatives.
 2. `BW` from what the film sees. Panchromatic films are much alike, so take what sets it apart from the others one and a half times, as above: a film that sees less red gets darker lips and lighter skies than its neighbors.

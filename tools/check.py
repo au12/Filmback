@@ -42,7 +42,7 @@ except films.Wrong as e:
 # the checks themselves: what they are there for has to be caught
 good = b"NAME Test\nSAT 90\nCURVE 0 0 255 255\n"
 check(not films.mistakes(good), "a good recipe passes")
-for wrong in (b"SAT 90\n", good + b"SATT 90\n", good + b"GRAIN 101\n", good + b"LABEL 26\n", good + b"SAT 80\n", good + b"HUE_SAT 1 2 3\n",
+for wrong in (b"SAT 90\n", good + b"SATT 90\n", good + b"GRAIN 101\n", good + b"LABEL 40\n", good + b"SAT 80\n", good + b"HUE_SAT 1 2 3\n",
               b"NAME Test\nCURVE 0 0 90 90 80 80\n", b"NAME Test\nCURVE 0 0 9\n", b"NAME Test\nWB SUN\n", b"NAME T\xc3\xa9st\n", b"NAME A name with too many letters\n", good + b"GRAIN x\n",
               good + b"LAYERS 100 0 0 0 100 0 0 0\n", good + b"LAYERS 100 0 0 -50 60 0 0 0 100\n"):
     check(films.mistakes(wrong), f"a mistake is found: {wrong!r}")
@@ -59,7 +59,8 @@ with open(os.path.join(ROOT, "match", "films.json"), encoding="utf-8") as f:
 for f in names:
     words = {k: v for _, k, v in films.lines(films.read(os.path.join(films.FILMS, f)))}
     if words.get("KIND", "BW") != "BW":
-        check(f[:-4] in cards, f"match/films.json has a card for {f}")
+        hand = re.search(rf"(?m)^\| \*\*{re.escape(words['NAME'])}\*\* \| by hand \|", text("docs/matching.md"))
+        check(bool(hand) != (f[:-4] in cards), f"{f} has a card in match/films.json, or is *by hand* in docs/matching.md")
         check("LAYERS" in words, f"{f} says what its layers see")
 for name, card in cards.items():
     check(name + ".FLM" in names, f"match/films.json: {name} is a film")
@@ -76,7 +77,7 @@ for w in {*films.WORDS, *films.ONE_OF, *films.NUMBERS, *films.CURVES}:
     check(f"`{w}`" in text("docs/recipes.md"), f"docs/recipes.md explains {w}")
 if git("rev-parse", "-q", "--verify", f"refs/tags/v{version}").returncode == 0:
     check(git("diff", "--quiet", f"v{version}", "--", "films").returncode == 0, f"v{version} is out already: films that differ need a new VERSION")
-for page in ["README.md", *("docs/" + p for p in os.listdir(os.path.join(ROOT, "docs")))]:
+for page in ["README.md", *("docs/" + p for p in os.listdir(os.path.join(ROOT, "docs")) if p.endswith(".md"))]:
     for link in re.findall(r"\]\(([^)#]+)", text(page)):
         check("://" in link or os.path.exists(os.path.join(ROOT, os.path.dirname(page), link)), f"{page}: {link}")
 for camera in sys.argv[1:]:

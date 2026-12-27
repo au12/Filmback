@@ -300,6 +300,8 @@ def blind():
     others, all_off, lost = shelf(), [], []
     plain = develop(PLAIN, EVERYDAY)
     for n, card in CARDS.items():
+        if "tones" in card:             # it had no look of its own to compare with
+            continue
         own = dict(card, tones={n: 1}, words={"NAME": n}, color=round(amount(develop(look(n), EVERYDAY), plain), 2))
         near = neighbors(develop(make(own, without=n), EVERYDAY), others)
         off = next(d for d, m in near if m == n)

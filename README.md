@@ -15,7 +15,7 @@ Filmback turns a Canon camera into a film camera: load a film, shoot raw at full
 
 | | |
 |---|---|
-| [`films/`](films) | The 21 recipes, small text files |
+| [`films/`](films) | The 35 recipes, small text files |
 | [`films/look/`](films/look) | What each film makes of 192 colors, measured on all cameras |
 | [Recipes](docs/recipes.md) | What can be in a recipe |
 | [A new film](docs/new-film.md) | How a film gets its recipe, step by step, and who decides what |

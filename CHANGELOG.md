@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.4.0 — 2026-12-27
+
+Fourteen new films, 35 in all. Adam picked them from pictures of 21. The 21 that were here haven't changed.
+
+### Added
+- **Everyday color:** ColorPlus 200, Superia 1600, Vista 200, Lomography 800.
+- **Color with a will of its own:** Phoenix 200, Ultra 50, CineStill 400D, and Verita 200D, Kodak's new movie film for daylight.
+- **Slides:** Kodachrome 200, the grainy one, and Aerochrome, which turns leaves pink.
+- **Black and white:** Pan F Plus 50, Ortho Plus 80, Neopan 1600 and HIE Infrared, with glowing leaves and black skies.
+- **Cartridges** 26 to 39, after the real ones. A camera has to know them, and have room on its shelf: the next Filmback after 0.5.0 on the EOS 5D, and the first one for the EOS R.
+
+**What to know:** the two infrared films guess. The camera sees nearly no infrared, so what is green glows, leaf or shirt. Verita 200D, Ultra 50 and Phoenix 200 are built on their makers' data, the other eleven by hand from their closest relatives. [Matching](https://github.com/au12/Filmback/blob/main/docs/matching.md) says how each was made.
+
 ## v0.3.0 — 2026-12-27
 
 The 14 color films keep the look they had, and get the chemistry of the real film underneath: which colors each of its layers sees, how far that spills into the next one, how the layers hold each other back. What sets a film apart from the others is one and a half times as strong as calculated. Adam chose that from four versions of every film.

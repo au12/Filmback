@@ -13,7 +13,7 @@ The quickest way to make one is the [Film Lab](https://au12.github.io/Filmback-5
 | `KIND` | `NEGATIVE` `SLIDE` `BW` `CINE` | the word below the number |
 | `ACCENT` | red green blue, 0 to 255 | the cartridge's color, and the screen's |
 | `ACCENT2` `ACCENT3` | the same | the cartridge's second color, and a third that few designs use |
-| `LABEL` | 0 to 25 | the cartridge's design. 0 to 7 are for films of your own, 8 to 25 belong to the films that come with Filmback |
+| `LABEL` | 0 to 39 | the cartridge's design. 0 to 7 are for films of your own, 8 to 39 belong to the films that come with Filmback |
 | `WORDS` | up to 15 characters | the large words on the cartridge, if they aren't the name |
 | `WB` | `AS_SHOT` `DAYLIGHT` `SHADE` `CLOUDY` `TUNGSTEN` `FLUORESCENT` `FLASH` | the light it is made for. Counts only when the setting *White balance* is *The film's* |
 | `EXPOSURE` | -3 to 3 | stops lighter or darker |
