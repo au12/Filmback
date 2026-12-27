@@ -22,6 +22,7 @@ Filmback turns a Canon camera into a film camera: load a film, shoot raw at full
 | [`match/`](match) | The program and the film data that do it |
 | [Matching](docs/matching.md) | What each film was matched to, and how sure we are |
 | [Decisions](docs/decisions.md) | What holds for every Filmback |
+| [Film Lab](docs/film-lab.md) | The web page for all cameras, and [`lab/`](lab), where it is made |
 | [A new camera](docs/new-camera.md) | How a camera takes part |
 
 What isn't here: the engines that develop. Each camera's is made for its sensor and its processor, and has been tried with it.
@@ -35,9 +36,13 @@ What isn't here: the engines that develop. Each camera's is made for its sensor 
 
 A camera takes a film as it is. If one looks wrong on only one camera, that camera is what gets fixed.
 
-## Try a film
+## Film Lab
 
-The Film Lab, in your browser: [au12.github.io/Filmback-5DC](https://au12.github.io/Filmback-5DC/). It shows what each number in a recipe does, on your own photos.
+<img src="docs/screenshots/lab-desktop.jpg" width="76%" alt="The Film Lab: a shelf of cartridges, a photo on film, the contact sheet of the roll below, and what the prints should be like"> <img src="docs/screenshots/lab-phone.jpg" width="21.5%" alt="An EOS R with Filmback, on a phone">
+
+One web page for all cameras. Drop raws from the 5D and the EOS R on it, or JPEGs from anything, and take the prints: a raw gets the print that its own camera would make, dot for dot. Make a film of your own and see it on your camera's screen. Try the EOS R's Filmback. Your photos stay on your device.
+
+It isn't online yet: [how to open it](docs/film-lab.md). The 5D's own page still is: [au12.github.io/Filmback-5DC](https://au12.github.io/Filmback-5DC/).
 
 ## License
 

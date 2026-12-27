@@ -13,6 +13,8 @@ Read `docs/decisions.md` and `docs/matching.md` first, and **`docs/new-film.md` 
 - **Tri-X 400 is Adam's own recipe.** Don't change it without asking him.
 - **Adam sees examples before a changed film is pushed,** to here or to a camera: the same photos, before and after. Nothing goes out until he has said yes. His word, 2026-12-27.
 - One recipe for all cameras. No exception for one camera.
+- **The Film Lab (`lab/`) is one page for all cameras.** It runs the cameras' own engines, built in their repositories; `lab/cameras.json` says which commits. A raw's print is its camera's, dot for dot. No packages, no build tools but clang, no uploads. It opens with *Develop photos*, the cat is the first sample, and one film's print fades straight into the next one's. Look at it on a desk and on a phone after a change. It goes online when Adam says so.
+- What the page says about a camera is true for the Filmback that people have on it: the release, or "the next Filmback".
 - No engine code in here. What a recipe can't say yet: `docs/recipes.md`, *A new word*.
 - No scans or photos of other people, unless they are free to use and it says why. Numbers taken from a data sheet or a scan are fine, with a link.
 - Recipes are CC BY-SA 4.0, programs GPL.
@@ -23,6 +25,7 @@ Read `docs/decisions.md` and `docs/matching.md` first, and **`docs/new-film.md` 
     make look CAMERAS="../filmback-5dc ../filmback-eosr"     # after make host in each
     make test
     make match       # after a change to match/ or to a color film: do the rules still give the recipes?
+    make test-lab    # after a change to lab/, or when a camera's engine is taken over: lab/cameras.py take
 
 Then a new `VERSION` with its section in `CHANGELOG.md`, on `main`. Every camera's `films.yml` finds it within a week; start it by hand to have the pull requests at once. In the changelog, keep each paragraph and each bullet on one line.
 

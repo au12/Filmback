@@ -3,13 +3,17 @@
 #     make test       is every recipe in order, and do the colors in films/look belong to it?
 #     make match      do the rules of docs/new-film.md still give the color films? Needs one camera's repository and cc
 #     make look       develops the 192 colors anew, with the engines of the repositories in CAMERAS
+#     make site       the Film Lab for all cameras, build/site. Needs `make lab` in each camera's repository.
+#                     PINNED=1: the versions in lab/cameras.json, after `lab/cameras.py fetch`
+#     make test-lab   does it make the same prints as the cameras, and does the page work?
+#     make screens    the Film Lab's pictures in docs/screenshots
 #
-# Needs python3 with numpy and pillow. GPL-2.0-or-later.
+# Needs python3 with numpy and pillow, and for the Film Lab clang, wasm-ld, node and Playwright. GPL-2.0-or-later.
 
 PY      := python3
 CAMERAS := $(wildcard ../filmback-5dc ../filmback-eosr)
 
-.PHONY: test look match
+.PHONY: test look match site test-lab screens
 test:
 	$(PY) tools/check.py $(CAMERAS)
 match:
@@ -17,3 +21,10 @@ match:
 	$(PY) match/match.py blind
 look:
 	$(PY) tools/look.py $(CAMERAS)
+site:
+	sh lab/build.sh build/site $(if $(PINNED),--pinned)
+test-lab:
+	$(PY) lab/test.py $(if $(PINNED),--pinned)
+ROLL := $(wildcard ../filmback-eosr/build/screens/roll/*.CR3)
+screens: site
+	node lab/ui.cjs build/site $(ROLL) --shots docs/screenshots
