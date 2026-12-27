@@ -20,7 +20,7 @@ What holds for every Filmback. Each camera's own `AGENTS.md` repeats what it nee
 - Films have their real names. The names belong to their owners, and every page says so.
 - Cartridges are honest replicas of the real ones, a bow to them. The letters are our own (Barlow), never a copy of a logo or a scan of a label.
 - Tri-X 400 is Adam's own recipe, by eye. It isn't matched anew without asking him. On 2026-12-26 he saw it beside one made from Kodak's data, and kept his.
-- Halation is light, added before the film. Grain is random, comes last, and every photo has its own.
+- Halation is light, added before the film. Only the red in a light glows; white and blue lights stay clean, bright areas get nothing on top. Adam chose that on 2026-12-27 from pictures of both ("way more natural"). Every camera has it. Grain is random, comes last, and every photo has its own.
 - A film's file name has eight letters at most before the dot.
 
 ## The same everywhere
