@@ -2,7 +2,7 @@
 
 A film is a text file: one word and its values a line, `#` for a comment. Its name has eight capital letters or digits at most, and `.FLM`. [`films/ORDER.TXT`](../films/ORDER.TXT) says which film comes first on the shelf.
 
-The quickest way to make one is the [Film Lab](https://au12.github.io/Filmback-5DC/).
+The quickest way to make one is the [Film Lab](https://au12.github.io/Filmback/).
 
 | Key | Values | |
 |---|---|---|
