@@ -1,14 +1,20 @@
 name: Release
 
-# A new VERSION on main becomes a tag and a release. Nothing runs on other pushes or on pull requests.
+# A push to main is a release when the section of its version in CHANGELOG.md has a date and there is no tag
+# yet. It becomes a tag and a release with the films in a zip. Nothing runs on other pushes or on pull requests.
+# By hand, it also gives the zip to a release that has none.
 on:
   push:
     branches: [main]
-    paths: ['VERSION']
+    paths: ['VERSION', 'CHANGELOG.md']
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   release:
@@ -22,16 +28,29 @@ jobs:
         with:
           fetch-tags: true
           fetch-depth: 0
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-numpy python3-pil
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq python3-numpy python3-pil zip
       - run: /usr/bin/python3 tools/check.py
+      - run: make zip PY=/usr/bin/python3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Filmback-Films
+          path: build/Filmback-Films-*.zip
+          if-no-files-found: error
       - name: Tag and release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          v="$(tr -d '[:space:]' < VERSION)"
-          if [ "$GITHUB_REF" != refs/heads/main ] || git rev-parse -q --verify "refs/tags/v$v"; then echo "v$v: nothing to release"; exit 0; fi
+          v="$(python3 camera/release.py released)"
+          if [ "$GITHUB_REF" != refs/heads/main ] || [ -z "$v" ]; then echo "Nothing to release"; exit 0; fi
+          zip="build/Filmback-Films-$v.zip"
+          if git rev-parse -q --verify "refs/tags/v$v"; then
+            # check.py has made sure that the films are still those of the tag
+            if [ "$(gh release view "v$v" --json assets --jq '.assets | length')" = 0 ]; then gh release upload "v$v" "$zip"; else echo "v$v is out already"; fi
+            exit 0
+          fi
           awk -v h="## v$v " 'index($0, h) == 1 { on = 1; next } on && /^## v/ { exit } on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "::error::Empty changelog section for v$v"; exit 1; }
           pre=()
           case "$v" in 0.*) pre=(--prerelease) ;; esac
-          gh release create "v$v" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md "${pre[@]}"
+          gh release create "v$v" "$zip" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md "${pre[@]}"
