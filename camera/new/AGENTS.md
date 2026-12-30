@@ -29,7 +29,7 @@ When a real @CAMERA@ does something that the virtual one doesn't, teach the virt
 
 ## Releases
 
-A push to `main` where `VERSION` has its section in `CHANGELOG.md` with a date, `## vX.Y.Z — YYYY-MM-DD`. CI tests, builds the zip, and makes the tag and the release. **The first one waits for Adam's word,** after it has run in a real @CAMERA@. 0.x are marked as test versions.
+A push to `main` where `VERSION` has its section in `CHANGELOG.md` with a date, `## vX.Y.Z — YYYY-MM-DD`. CI tests, builds the zip, and makes the tag and the release. **The first one waits for Adam's word,** after it has run in a real @CAMERA@. Every release is a full release, 0.x as well, never a prerelease.
 
 In the changelog, keep each paragraph and each bullet on one line.
 

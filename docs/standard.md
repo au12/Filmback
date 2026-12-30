@@ -182,7 +182,7 @@ A setting counts at once; there is no Save. One that asks something of the camer
 - The same films look the same: [How alike is alike enough](decisions.md#how-alike-is-alike-enough).
 - **CI runs for releases and by hand.** The one workflow with a clock is `films.yml`, once a week.
 - **A release** is a push to `main` where `VERSION` has a heading `## vX.Y.Z — YYYY-MM-DD` in `CHANGELOG.md` and no tag yet. *Not released yet* in the place of the date publishes nothing.
-- 0.x are test versions. **1.0 is the first one that has done many rolls in real cameras.**
+- **Every release is a full release on GitHub,** 0.x as well, never a prerelease. Adam's word, 2026-12-30. What hasn't run on a real camera is said in the notes and the README. 1.0 is the first one that has done many rolls in real cameras.
 - **One zip for each release,** the one that the tests ran on. In it one folder of the same name: `card/` with exactly what goes on the card, and beside it `READ-ME-FIRST.txt`, `prepare-card.sh`, `films-known.txt` and the licenses. `card/FILMBACK/VERSION.TXT` says what it is, one `key value` on a line: `version`, `camera`, `firmware`, `films`, `source`. The Android app finds its way by that.
 
 ## 11. A new camera
