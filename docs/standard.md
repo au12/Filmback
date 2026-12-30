@@ -208,7 +208,7 @@ Each step ends with something that works, and nothing goes on a camera before it
 
 | | |
 |---|---|
-| EOS 5D | The first screen says *Rolls*, not *Prints*. *Help and faults* and *Save a report* instead of *Help and report* and *Write a report*. INFO is help |
+| EOS 5D | INFO is help |
 | EOS 5D | Its Film Lab page describes the 5D's own old one, which is still online beside the shared one |
 | EOS R | *Detailed log* is on the help screen, not among the settings |
 
