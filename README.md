@@ -7,7 +7,7 @@ Filmback turns a Canon camera into a film camera: load a film, shoot raw at full
 | Camera | | |
 |---|---|---|
 | EOS 5D, the first one | [Filmback-5DC](https://github.com/au12/Filmback-5DC) | in use |
-| EOS R | [Filmback-EOSR](https://github.com/au12/Filmback-EOSR) | a test version |
+| EOS R | [Filmback-EOSR](https://github.com/au12/Filmback-EOSR) | in use |
 
 **To put Filmback on your camera, go there.** This repository is where a film is made or changed, once, for all of them.
 

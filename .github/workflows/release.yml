@@ -44,13 +44,14 @@ jobs:
           v="$(python3 camera/release.py released)"
           if [ "$GITHUB_REF" != refs/heads/main ] || [ -z "$v" ]; then echo "Nothing to release"; exit 0; fi
           zip="build/Filmback-Films-$v.zip"
+          # Every release is a full one, whatever its number. Those from before were marked as test versions.
+          for t in $(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.prerelease) | .tag_name'); do gh release edit "$t" --prerelease=false --latest=false; done
           if git rev-parse -q --verify "refs/tags/v$v"; then
             # check.py has made sure that the films are still those of the tag
             if [ "$(gh release view "v$v" --json assets --jq '.assets | length')" = 0 ]; then gh release upload "v$v" "$zip"; else echo "v$v is out already"; fi
+            gh release edit "v$v" --latest
             exit 0
           fi
           awk -v h="## v$v " 'index($0, h) == 1 { on = 1; next } on && /^## v/ { exit } on' CHANGELOG.md > notes.md
           [ -s notes.md ] || { echo "::error::Empty changelog section for v$v"; exit 1; }
-          pre=()
-          case "$v" in 0.*) pre=(--prerelease) ;; esac
-          gh release create "v$v" "$zip" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md "${pre[@]}"
+          gh release create "v$v" "$zip" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md --latest

@@ -18,7 +18,7 @@ The films workflow only ever takes recipes and colors from here, never a program
 
 The same for every camera, so that people and programs find the same things in the same places.
 
-- **When:** a push to `main` whose `VERSION` has a section with a date in `CHANGELOG.md`, `## v0.6.0 — 2026-12-30`, and no tag yet. Without a date nothing is published. 0.x are marked as test versions.
+- **When:** a push to `main` whose `VERSION` has a section with a date in `CHANGELOG.md`, `## v0.6.0 — 2026-12-30`, and no tag yet. Without a date nothing is published. Every release is a full one, also with a 0 in front. Adam decided that on 2026-12-30.
 - **What:** one zip, `Filmback-5DC-0.6.0.zip`, and only one, so that nobody takes the wrong one. It is the one that the tests have run on. In it is one folder of the same name.
 - **`card/`** in it goes on the card as it is: the program, the films, and Magic Lantern where the camera needs it. No settings, except the one that switches Filmback on.
 - **Beside it:** `READ-ME-FIRST.txt`, `prepare-card.sh`, `films-known.txt` and the licenses.
