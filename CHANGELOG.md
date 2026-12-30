@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.0 — 2026-12-30
+
+Every film is at 1x strength now: the chemistry of the real film exactly as calculated, no longer exaggerated. Adam decided that, for all films, all cameras and every film to come.
+
+**What you will notice:** 17 color films change a little. The loud ones, Ultra 50, UltraMax 400, Velvia 50 and Ektar 100, are calmer. The quiet ones, Portra 160, Pro 400H and Provia 100F, keep a bit more color. Portra 160 and Portra 400 are closer to each other, 2.9 apart instead of 3.4. Contrast, grays, grain and glow are as before.
+
+### Changed
+- **15 color films** go from one and a half times to 1x: Portra 160 and 400, UltraMax 400, Ektar 100, Pro 400H, Superia 400, CineStill 800T, Vision3 500T, Verita 200D, Ultra 50, Phoenix 200, Kodachrome 64, Ektachrome E100, Provia 100F and Velvia 50.
+- **Gold 200 and Portra 800** go from twice to 1x.
+- **[A new film](https://github.com/au12/Filmback/blob/main/docs/new-film.md)** says 1x, and no film gets a strength of its own any more.
+
+The other 18 haven't changed. They are made by hand or black and white, and never had a strength. Adam's Tri-X 400 is one of them.
+
 ## v0.4.0 — 2026-12-27
 
 Fourteen new films, 35 in all. Adam picked them from pictures of 21. The 21 that were here haven't changed.

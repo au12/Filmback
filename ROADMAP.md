@@ -9,6 +9,8 @@
 
 ## Shipped
 
+- **v0.5.0** Every film at 1x strength, the standard from now on.
+- **v0.4.0** Fourteen new films.
 - **v0.3.0** The chemistry of the real films under the looks of v0.1, and the rules for new films.
 - **v0.2.1** The films from before v0.2.0 again.
 - **v0.2.0** New recipes for 19 films, from data sheets and measurements. The word `LAYERS`.

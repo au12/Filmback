@@ -54,6 +54,7 @@ if names:
     check(all(abs(x - y) < 1e-4 for x, y in zip(d, [2.0425, 27.1492, .9082, .6377])), f"CIEDE2000: {d}")
     check(all(len(films.colors(films.FILMS, f)[1]) == 192 for f in names) and len(films.patches()[0]) == 192, "192 colors each")
 
+check("\nSTRENGTH = 1.0 " in text("match/match.py"), "match/match.py makes films at 1x, docs/decisions.md")
 with open(os.path.join(ROOT, "match", "films.json"), encoding="utf-8") as f:
     cards = json.load(f)["films"]
 for f in names:
@@ -63,6 +64,7 @@ for f in names:
         check(bool(hand) != (f[:-4] in cards), f"{f} has a card in match/films.json, or is *by hand* in docs/matching.md")
         check("LAYERS" in words, f"{f} says what its layers see")
 for name, card in cards.items():
+    check("strength" not in card, f"match/films.json: {name} has a strength of its own. Every film is at 1x, docs/decisions.md")
     check(name + ".FLM" in names, f"match/films.json: {name} is a film")
     check(os.path.exists(os.path.join(ROOT, "match", "data", card["data"] + ".json")), f"match/data/{card['data']}.json is there")
     check("tones" in card or os.path.exists(os.path.join(ROOT, "match", "look", name + ".FLM")), f"{name} has a look to begin with")

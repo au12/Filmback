@@ -6,7 +6,7 @@ Read `docs/decisions.md` and `docs/matching.md` first, and **`docs/new-film.md` 
 
 ## Rules
 
-- **A color film is made by the rules in `docs/new-film.md`,** with `match/match.py`, never by hand in `films/`. The strength is 1.5. Adam wants every new film to come out like the ones he chose on 2026-12-27.
+- **A color film is made by the rules in `docs/new-film.md`,** with `match/match.py`, never by hand in `films/`. **The strength is 1x for every film, on every camera, new ones too:** the chemistry as calculated, never exaggerated. No card has a `strength` of its own. Adam's word, 2026-12-30; it was 1.5 before.
 - `kinds` in `match/films.json` is fixed. A new film isn't added to it, or all the others would change.
 - From spektrafilm and Film Lab only data, never a program.
 - A changed film needs evidence, and a line in `docs/matching.md` that says what it was matched to and how sure that is. Never call something measured that was fitted by eye.

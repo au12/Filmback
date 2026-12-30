@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """match.py - makes a color film's recipe: the look people remember, with the real film's chemistry underneath.
 
-    match.py make FILM [--strength 1.5] [--to DIR]     writes the recipe
+    match.py make FILM [--strength 1] [--to DIR]     writes the recipe
     match.py trial CARD.json [--to DIR]                the same for a film that isn't in films.json yet
     match.py test                 do the rules still give the recipes in films/, and is every film itself?
     match.py blind                makes every film as if it were new, and says how close the rules come
     match.py data PROFILE.json NAME                    takes a film's numbers over from spektrafilm: data/NAME.json
-    match.py show DIR FILM ... --raws RAW ...          pictures: before, chemistry, halfway, stronger
+    match.py show DIR FILM ... --raws RAW ...          pictures: before and after the chemistry
 
 The camera's own engine does the developing: CAMERA=../filmback-5dc, where `make host` has been run.
-What each step does and why: docs/new-film.md. The numbers in RULES are what Adam chose on 2026-12-27.
+What each step does and why: docs/new-film.md. The rules are what Adam chose on 2026-12-27, the strength of 1x on 2026-12-30.
 
 GPL-2.0-or-later. Part of Filmback.
 """
@@ -32,12 +32,13 @@ import films  # noqa: E402
 CAMERA = os.environ.get("CAMERA", os.path.join(ROOT, "..", "filmback-5dc"))
 
 # ---------------------------------------------------------------- the rules
-STRENGTH = 1.5                  # how much of what sets a film apart goes on top of its look: 1 is the chemistry, 2 is doubled
+STRENGTH = 1.0                  # how much of what sets a film apart goes on top of its look: 1 is as calculated. The standard for every film
 MOST = {"color": .35, "turn": 16., "light": 5.}     # no color moves further: e^.35 times as much, 16 degrees, 5 of 100 in lightness
 SKIN = .45                      # skin moves that much less than everything else
 FAINT = 14.                     # below this much color a change fades out, so that grays stay gray
 EXPOSURES = (-2., -.5, .7)      # stops around normal that a recipe is fitted at
 APART = 2.5                     # no two films may be closer than that, on average over the patches
+SISTERS = {frozenset(("PORTR160", "PORTR400")): 2.2}   # but these two are close in real life too: 2.4 apart at 1x
 ITSELF = 3.5                    # a remade film may be this far from its recipe, at most, when the rules are tried blind
 
 # ---------------------------------------------------------------- the engine
@@ -278,10 +279,11 @@ def neighbors(colors, others):
 def say(name, text, others):
     new, near = develop(text, EVERYDAY), None
     near = neighbors(new, {n: v for n, v in others.items() if n != name})
-    print(f"{name:9} nearest: " + ", ".join(f"{n} {d:.1f}" for d, n in near[:3]) + ("" if near[0][0] >= APART else f"   TOO CLOSE, {APART} is the least"))
+    close = [n for d, n in near if d < SISTERS.get(frozenset((name, n)), APART)]
+    print(f"{name:9} nearest: " + ", ".join(f"{n} {d:.1f}" for d, n in near[:3]) + (f"   TOO CLOSE to {', '.join(close)}" if close else ""))
     for m in films.mistakes(text.encode()):
         print("         ", m)
-    return near[0][0] >= APART and not films.mistakes(text.encode())
+    return not close and not films.mistakes(text.encode())
 
 
 def test():
@@ -339,13 +341,13 @@ def take_over(path, name):
 
 
 def show(folder, names, raws, trial=None):
-    """One picture a film: a row for each raw; from left to right the look before, 1, 1.5 and 2."""
+    """One picture a film: a row for each raw; on the left the look before, on the right with its chemistry."""
     from PIL import Image
     os.makedirs(folder, exist_ok=True)
     for n in names:
         card = trial or CARDS[n]
         before = begin_with(n, card)
-        steps = [before or make(card, strength=0)] + [make(card, before, s) for s in (1., 1.5, 2.)]
+        steps = [before or make(card, strength=0)] + [make(card, before, s) for s in (STRENGTH,)]
         sheet = Image.new("RGB", (600 * len(steps), 400 * len(raws)))
         with tempfile.TemporaryDirectory() as tmp:
             for i, text in enumerate(steps):

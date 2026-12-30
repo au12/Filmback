@@ -13,9 +13,9 @@ A roll of film looks different from every scanner and every lab, so there is no 
 | Film | Tones | Colors | Grain and glow | Chemistry from |
 |---|---|---|---|---|
 | **Portra 400** | measured in people's scans | tables | from the 800T, by the maker's figures | its data sheet |
-| **Gold 200** | measured in people's scans | by hand | the same | its data sheet, twice as strong |
+| **Gold 200** | measured in people's scans | by hand | the same | its data sheet |
 | **Portra 160** | what is known of the film | tables | the same | its data sheet |
-| **Portra 800** | what is known of the film | tables | the same | its data sheet, twice as strong |
+| **Portra 800** | what is known of the film | tables | the same | its data sheet |
 | **UltraMax 400** | what is known of the film | by hand | the same | its data sheet |
 | **Ektar 100** | what is known of the film | tables | the same | its data sheet |
 | **Pro 400H** | what is known of the film | by hand | the same | its data sheet |
@@ -68,9 +68,9 @@ Adam picked them on 2026-12-27 from pictures of 21.
 
 - **What each layer sees** is the maker's own, from the data sheet.
 - **How strongly the layers hold each other back** is in no data sheet. One number a film in [`match/films.json`](../match/films.json), an estimate.
-- **One and a half times as strong** is taste. Adam chose it on 2026-12-27, between the calculated strength and twice that, with six photos of every film in front of him. For Gold 200 and Portra 800 he chose twice.
+- **The strength is 1x,** as calculated, for every film. Adam made that the standard on 2026-12-30. In v0.3.0 and v0.4.0 it was one and a half times, and twice for Gold 200 and Portra 800, which was taste.
 - **For Superia 400 and Provia 100F memory won.** The data made both duller than people know them.
-- It moves each of the first 14 films by 1.9 to 3.1 on average (CIEDE2000). The films are 6.7 apart now, 5.6 before.
+- It moves each of the first 14 films by 1.5 to 2.6 on average (CIEDE2000). The films are 6.3 apart now, 5.6 before.
 
 *Tables* are the [RawTherapee Film Simulation Collection](https://rawpedia.rawtherapee.com/Film_Simulation), version 2015-09-20, by Pat David, Pavlov Dmitry and Michael Ezra, CC BY-SA 4.0. Blues follow them only part of the way, because several of the tables turn skies in a way that scans don't.
 

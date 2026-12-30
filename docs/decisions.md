@@ -13,7 +13,8 @@ What holds for every Filmback. Each camera's own `AGENTS.md` repeats what it nee
 ## The films
 
 - **The film as people remember it, on its real chemistry.** Adam, 2026-12-27: less a table that is exact, more a romantic version of the film, with its real color and cross sensitivities underneath. And the same on every camera.
-- **Every film has a character of its own.** v0.2.0 followed data sheets and lab scans closely, and the films became too much alike. Adam put the old ones back. Since v0.3.0 each color film has the look it had, and on top of it, one and a half times as strong as calculated, what sets the real film apart from its kind. Films are further apart now than ever before.
+- **Every film has a character of its own.** v0.2.0 followed data sheets and lab scans closely, and the films became too much alike. Adam put the old ones back. Since v0.3.0 each color film has the look it had, and on top of it what sets the real film apart from its kind.
+- **The strength is 1x: the chemistry as calculated, for every film, on every camera, and for every film to come.** Adam decided that on 2026-12-30. It was one and a half times before, and twice for Gold 200 and Portra 800. No film gets a strength of its own.
 - **A new film follows the same rules,** so that it comes out like the others: [A new film](new-film.md). Adam asked for that on the same day.
 - One recipe for all cameras. If a film looks wrong on one camera, that camera's colors, brightness or noise is what gets fixed.
 - Every change has a reason that somebody can check. It is written down in [Matching](matching.md), with how sure we are.
@@ -37,7 +38,7 @@ What holds for every Filmback. Each camera's own `AGENTS.md` repeats what it nee
 
 ## How alike is alike enough
 
-Distances are CIEDE2000. Portra 160 and Portra 400, two films that people do tell apart, are 3.4 apart on average, and about 1 is the least that one can see. A camera may be off from the middle of all cameras by
+Distances are CIEDE2000. Portra 160 and Portra 400, two films that people do tell apart, are 2.9 apart on average, and about 1 is the least that one can see. A camera may be off from the middle of all cameras by
 
 | | |
 |---|---|
