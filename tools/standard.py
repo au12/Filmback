@@ -30,7 +30,7 @@ KNOWN = {
 
 FILES = """README.md AGENTS.md CLAUDE.md CHANGELOG.md VERSION ROADMAP.md LICENSE Makefile .gitignore icon.svg icon.png
 engine/filmback.h app/app.h films/SOURCE web/camera.json web/lab.sh install/prepare-card.sh install/READ-ME-FIRST.txt
-tools/films.py tools/chart.py tests/proven.txt docs/OFL.txt .github/ISSUE_TEMPLATE/fault.yml
+tools/films.py tools/release.py tools/chart.py tests/proven.txt docs/OFL.txt .github/ISSUE_TEMPLATE/fault.yml
 .github/workflows/build.yml .github/workflows/films.yml""".split()
 TARGETS = "host card zip lab screens test clean".split()
 README = ["What it does", "Film Lab", "Safe by design", "Install", "Speed", "Limits", "The screens", "More", "Thanks", "License"]
@@ -204,7 +204,8 @@ def lay_out(o):
                 out.write(text)
     os.makedirs(os.path.join(o.folder, "tools"), exist_ok=True)
     shutil.copy(os.path.join(ROOT, "LICENSE"), o.folder)
-    shutil.copy(os.path.join(ROOT, "camera", "films.py"), os.path.join(o.folder, "tools"))
+    for f in ("films.py", "release.py"):
+        shutil.copy(os.path.join(ROOT, "camera", f), os.path.join(o.folder, "tools"))
     shutil.copy(os.path.join(ROOT, "lab", "page", "OFL.txt"), os.path.join(o.folder, "docs"))
     print(f"{o.folder} is laid out. What is missing comes with the steps in docs/standard.md, 11:")
 

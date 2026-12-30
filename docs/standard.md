@@ -4,7 +4,7 @@ How every Filmback repository looks, feels and works, so that somebody who knows
 
 **What holds where.** Safety and the films are in [Decisions](decisions.md), and nothing here goes over it. A camera's own `AGENTS.md` wins for that camera, if it gives the reason. What Adam says wins over all of it; then fix the page that was wrong.
 
-**Checked by a program.** `python3 tools/standard.py ../filmback-5dc ../filmback-eosr` compares repositories with this page. What a program can't see, such as whether a text is plain, is up to whoever changes it.
+**Checked by a program.** `make standard` compares the cameras' repositories, beside this one, with this page. What a program can't see, such as whether a text is plain, is up to whoever changes it.
 
 ## 1. Names
 
@@ -33,7 +33,7 @@ One repository for each model of camera. What all of them share is in this one: 
 | `films/` | a copy of the films here. Never changed there |
 | `web/` | what the camera brings to the Film Lab |
 | `install/` | `prepare-card.sh` and `READ-ME-FIRST.txt` |
-| `tools/`, `tests/` | `tools/films.py` is the copy of the master here. `tests/proven.txt` is what may be called |
+| `tools/`, `tests/` | `tools/films.py` and `tools/release.py` are copies of the masters here, in `camera/`. `tests/proven.txt` is what may be called |
 | `docs/` | [the pages](#4-the-pages-in-docs), `docs/screenshots/`, `docs/films/` |
 | `.github/` | the workflows, and `ISSUE_TEMPLATE/fault.yml` |
 
@@ -181,9 +181,8 @@ A setting counts at once; there is no Save. One that asks something of the camer
 - Assembly has a C version beside it that gives the same bits. Prints from the camera, from `fbdev` and from the Film Lab are the same, dot for dot.
 - The same films look the same: [How alike is alike enough](decisions.md#how-alike-is-alike-enough).
 - **CI runs for releases and by hand.** The one workflow with a clock is `films.yml`, once a week.
-- **A release** is a push to `main` where `VERSION` has a heading `## vX.Y.Z — YYYY-MM-DD` in `CHANGELOG.md` and no tag yet. *Not released yet* in the place of the date publishes nothing.
+- **A release** is a push to `main` whose `VERSION` has a section with a date in `CHANGELOG.md`, and no tag yet. It gives one zip, the one that the tests ran on. What is in it, and its `VERSION.TXT`: [A release](new-camera.md#a-release). `tools/release.py` checks it.
 - **Every release is a full release on GitHub,** 0.x as well, never a prerelease. Adam's word, 2026-12-30. What hasn't run on a real camera is said in the notes and the README. 1.0 is the first one that has done many rolls in real cameras.
-- **One zip for each release,** the one that the tests ran on. In it one folder of the same name: `card/` with exactly what goes on the card, and beside it `READ-ME-FIRST.txt`, `prepare-card.sh`, `films-known.txt` and the licenses. `card/FILMBACK/VERSION.TXT` says what it is, one `key value` on a line: `version`, `camera`, `firmware`, `films`, `source`. The Android app finds its way by that.
 
 ## 11. A new camera
 

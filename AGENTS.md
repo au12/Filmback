@@ -2,7 +2,7 @@
 
 **The goal:** each film as people remember it, built on what the real one does: its color and cross sensitivities, tones, grain and halation. Every film with a character of its own, and the same on every camera.
 
-**Work on any camera, or a new one: `docs/standard.md`** says how every Filmback repository looks, feels and works. `python3 tools/standard.py ../filmback-5dc ../filmback-eosr` checks it; run it after a change to that page or to a camera's docs.
+**Work on any camera, or a new one: `docs/standard.md`** says how every Filmback repository looks, feels and works. `make standard` checks it; run it after a change to that page or to a camera's docs.
 
 For films, read `docs/decisions.md` and `docs/matching.md` first, and **`docs/new-film.md` before you add or change a color film.** Films are changed here and nowhere else; the cameras' tests fail on a film that was changed there.
 

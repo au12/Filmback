@@ -83,7 +83,9 @@ for page in ["README.md", *("docs/" + p for p in os.listdir(os.path.join(ROOT, "
     for link in re.findall(r"\]\(([^)#]+)", text(page)):
         check("://" in link or os.path.exists(os.path.join(ROOT, os.path.dirname(page), link)), f"{page}: {link}")
 for camera in sys.argv[1:]:
-    check(films.read(os.path.join(camera, "tools", "films.py")) == films.read(os.path.join(ROOT, "camera", "films.py")), f"{camera}/tools/films.py is not camera/films.py")
+    for f in ("films.py", "release.py"):
+        there = os.path.join(camera, "tools", f)
+        check(os.path.exists(there) and films.read(there) == films.read(os.path.join(ROOT, "camera", f)), f"{there} is not camera/{f}")
 
 print(f"{len(names)} films, version {version}: " + (f"{len(bad)} things are wrong" if bad else "all in order"))
 sys.exit(bool(bad))
