@@ -1,6 +1,6 @@
 # Decisions
 
-What holds for every Filmback. Each camera's own `AGENTS.md` repeats what it needs of this, in its own words, and adds what holds for that camera only. Nothing copies this page: safety must not depend on another repository.
+What holds for every Filmback. How they look, feel and work is in [The standard](standard.md). Each camera's own `AGENTS.md` repeats what it needs of this, in its own words, and adds what holds for that camera only. Nothing copies this page: safety must not depend on another repository.
 
 ## The camera is safe
 
