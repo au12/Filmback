@@ -21,8 +21,6 @@ NEW = os.path.join(ROOT, "camera", "new")
 # Where a camera differs, and may: docs/standard.md, 12. One that is no longer true has to go.
 KNOWN = {
     "5dc": {
-        "app/: nothing on the screens says 'Help and report'",
-        "app/: nothing on the screens says 'Write a report'",
         "docs/film-lab.md: no part 'What this repository brings to it'",
     },
     "eosr": set(),
