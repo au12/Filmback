@@ -1,0 +1,20 @@
+THE FILMS OF FILMBACK, BY THEMSELVES
+
+For a card that has Filmback on it already. Filmback for your camera comes with
+all of them, so you only need this if the films here are newer.
+
+It takes Filmback 0.6.0 or newer on the EOS 5D, any on the EOS R:
+
+    https://github.com/au12/Filmback-5DC/releases
+    https://github.com/au12/Filmback-EOSR/releases
+
+Develop your rolls first: one that isn't developed yet gets the new look.
+
+Then copy the folder FILMBACK from "card" onto the memory card. On a Mac, copy the
+files in card/FILMBACK/FILMS into the same folder on the card instead: the Finder
+replaces whole folders, and Filmback itself is in there.
+
+If you have changed one of these films under its old name, keep a copy of yours.
+Films under names of their own stay.
+
+The EOS R takes a little longer with a new film the first time.

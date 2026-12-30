@@ -5,6 +5,7 @@
 #     make look       develops the 192 colors anew, with the engines of the repositories in CAMERAS
 #     make site       the Film Lab for all cameras, build/site. Needs `make lab` in each camera's repository.
 #                     PINNED=1: the versions in lab/cameras.json, after `lab/cameras.py fetch`
+#     make zip        what gets published: the films, for a card that has Filmback already
 #     make test-lab   does it make the same prints as the cameras, and does the page work?
 #     make screens    the Film Lab's pictures in docs/screenshots
 #
@@ -13,7 +14,19 @@
 PY      := python3
 CAMERAS := $(wildcard ../filmback-5dc ../filmback-eosr)
 
-.PHONY: test look match site test-lab screens
+.PHONY: test look match site test-lab screens zip
+# the films by themselves, as they are published
+NAME    := Filmback-Films-$(shell cat VERSION)
+zip:
+	rm -rf build/$(NAME) build/$(NAME).zip && mkdir -p build/$(NAME)/card/FILMBACK/FILMS
+	cp films/*.FLM films/ORDER.TXT build/$(NAME)/card/FILMBACK/FILMS/
+	cp tools/READ-ME-FIRST.txt build/$(NAME)/
+	cp films/LICENSE.md build/$(NAME)/LICENSE-films.md
+	cp films/SHIPPED.TXT build/$(NAME)/films-known.txt
+	$(PY) camera/release.py about Filmback any > build/$(NAME)/VERSION.TXT
+	cd build && find $(NAME) -type f | sort | zip -q -X $(NAME).zip -@
+	$(PY) camera/release.py check build/$(NAME).zip
+	@echo "build/$(NAME).zip"
 test:
 	$(PY) tools/check.py $(CAMERAS)
 match:
