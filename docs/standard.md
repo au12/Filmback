@@ -166,6 +166,7 @@ A setting counts at once; there is no Save. One that asks something of the camer
 - A full roll develops by itself once the camera is left alone, after a countdown of 20 seconds. Any button stops it.
 - Developing stops for a photo, and goes on where it was. If the battery runs out, one frame is lost at most.
 - Prints are full size from the start, in `DCIM/ROLL0001` and so on, with the raw's number. A JPEG of the camera's is never replaced.
+- A print in a roll's folder has a name of its own, so that all photos can go into one folder on another device: `IMG_0042` becomes `FB_0042.JPG`, on a second film `FB2_0042.JPG`, then `FB3_0042.JPG`. The number stays the raw's. Cameras take eight letters at most, so there is no room for `IMG_0042-FB`. A roll that runs on into another folder has `101F0042.JPG` for what is in there. Beside its raw a print keeps the raw's name: Canon tells by it that they belong together.
 - What a camera does better than the others is welcome. What it does *differently* needs a reason, in [Decisions](decisions.md#different-on-purpose).
 
 ## 9. The card and the report
