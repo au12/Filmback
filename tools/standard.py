@@ -22,6 +22,7 @@ NEW = os.path.join(ROOT, "camera", "new")
 KNOWN = {
     "5dc": {
         "docs/film-lab.md: no part 'What this repository brings to it'",
+        "install/ml-installer/5dc.111.ML_INSTALL.fir: must not be in a repository",
     },
     "eosr": set(),
 }
