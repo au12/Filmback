@@ -36,4 +36,4 @@ The same for every camera, so that people and programs find the same things in t
   One `key value` a line, plain letters. Whoever reads it passes over keys that it doesn't know. The EOS R has a line `lantern` as well, with the version and the commit of the Magic Lantern in the zip. A zip that somebody only tries has a suffix, `0.6.0-test4`, and is older than `0.6.0`.
 - **The films by themselves,** `Filmback-Films-0.5.0.zip`, have `camera any` and no program. Their `VERSION.TXT` lies beside `card/`, so that it can't take the place of the program's.
 
-`release.py about` writes that file and `release.py check` looks into the finished zip, also for what must never be in one: Canon's firmware, photos, or what a camera has written. A new camera gets a line in its `CARDS`.
+`release.py about` writes that file and `release.py check` looks into the finished zip, also for what must never be in one: Canon's firmware, photos, or what a camera has written. A new camera gets a line in its `CARDS`. The 5D's zip also has `ml-installer/` beside `card/`: Magic Lantern's own installer for that camera, exactly the one that is known, and never on the card.

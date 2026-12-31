@@ -210,6 +210,7 @@ Each step ends with something that works, and nothing goes on a camera before it
 |---|---|
 | EOS 5D | INFO is help |
 | EOS 5D | Its Film Lab page describes the 5D's own old one, which is still online beside the shared one |
+| EOS 5D | Has one `.fir` in its repository and its zip: Magic Lantern's installer for it, which is GPL and not Canon's. Adam's word, 2026-12-30. `release.py` knows its sum |
 | EOS R | *Detailed log* is on the help screen, not among the settings |
 
 ## 13. When this page changes
