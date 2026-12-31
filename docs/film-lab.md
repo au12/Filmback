@@ -20,7 +20,7 @@ and open `http://localhost:8000`.
 
 1. **Film.** Choose one from the shelf. The photo and all the small ones change with it.
 2. **Photos.** *Add photos*, *Add a folder*, or drop them on the page. The whole card is fine, and so are photos from two cameras at once. It takes the raws, leaves out JPEGs that have a raw beside them, and leaves out prints that a camera has made.
-3. **Prints.** One photo: *Save this print*. More than one: *Develop 36 photos* gives a zip with all of them, or *Into a folder* writes them where you say, in Chrome and Edge.
+3. **Prints.** One photo: *Save this print*. More than one: *Develop 36 photos* gives a zip with all of them, or *Into a folder* writes them where you say, in Chrome and Edge. Their names have the film in them, such as `IMG_0042 Gold 200.JPG`.
 
 **What works**
 

@@ -109,6 +109,8 @@ check(card.instead === 1 && card.left.map((x) => x.name).join() === "DSC_0006.NE
 check(/^One raw is from a camera that has no Filmback\. The JPEG beside it takes its place\. 2 raws are left out, from EOS RP, which has no Filmback/.test(about(card)), "and the page says so", about(card));
 check(about(await sift([f("IMG_1.CR3", rp)])) === "IMG_1.CR3 is from an EOS RP, which has no Filmback. A JPEG of it works.", "a raw from another Canon is told apart", about(await sift([f("IMG_1.CR3", rp)])));
 check(about(await sift([f("IMG_1.CR2")])) === "IMG_1.CR2 can't be read." && about(await sift([f("a.NEF")])) === "a.NEF is from a camera that has no Filmback. A JPEG of it works.", "and one that says nothing");
+const copied = await sift([f("/Photos/IMG_0002.CR3", r), f("/Photos/IMG_0002.JPG"), f("/Photos/FB_0002.JPG"), f("/Photos/FB2_0002.JPG"), f("/Photos/_FB_0002.JPG"), f("/Photos/100F0002.JPG"), f("/Photos/FB_0007.JPG")]);
+check(copied.photos.map((p) => p.name).join() === "FB_0007.JPG,IMG_0002.CR3", "prints copied beside their raws stay out", copied.photos.map((p) => p.name));
 const seedOf = async (at, b, id) => engines[id].seed((await sift([f(at, b)])).photos[0].seed);
 check(await seedOf("/DCIM/101CANON/IMG_0004.CR3", r, "eosr") === 101 * 10000 + 4 && await seedOf("/DCIM/101CANON/_MG_0004.CR2", five, "5dc") === 101 * 20000 + 9, "each camera's own grain for each photo");
 

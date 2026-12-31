@@ -28,6 +28,7 @@ What holds for every Filmback. How they look, feel and work is in [The standard]
 
 - *On film it waits. With a white paper border it is printed.*
 - One accent color, the film's.
+- A print never has the name of the camera's own JPEG, unless it lies beside its raw. Adam asked for it on 2026-12-31: with RAW + JPEG there were two files of the same name, which gets in the way on another device.
 - Prints from the camera, from the computer and from the Film Lab are the same, dot for dot.
 - Text is short and plain, and says what it means for the person holding the camera.
 

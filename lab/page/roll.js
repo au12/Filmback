@@ -57,7 +57,8 @@ export async function gather(items) {
 
 /* Which of these are photos, in the order they were taken, and which camera each raw is from.
  * A raw that has a finished picture beside it counts once: the raw, if its camera has a
- * Filmback, otherwise the picture. Prints of the camera stay out.
+ * Filmback, otherwise the picture. Prints of the camera stay out, also when they have been
+ * copied into one folder with their raws: FB_0042.JPG, FB2_0042.JPG, 101F0042.JPG.
  * Gives { photos: [{ file, name, raw, camera, seed }], instead: how many pictures stand in for
  * their raw, left: the raws that nothing can be done with, { name, model } }. */
 export async function sift(files) {
@@ -68,9 +69,11 @@ export async function sift(files) {
     let model = ""; try { model = modelOf(new Uint8Array(await f.slice(0, 65536).arrayBuffer())); } catch { /* it can't be opened */ }
     const camera = cameraOf(model); if (camera) known.set(stem(f), [f, camera]); else left.push({ name: f.name, model, stem: stem(f) });
   }));
+  const spot = (f) => path(f).replace(/[^/]*$/, "").toUpperCase() + (f.name.match(/(\d{4})\.[^.]+$/) || [])[1], spots = new Set(raws.map(spot));
+  const print = (f) => /^(FB[2-9A-Z]?_|_F[2-9A-Z]_|\d{3}[F-Z])\d{4}\.JPG$/i.test(f.name) && spots.has(spot(f));
   const beside = new Set(pictures.map(stem)), of = (f) => { const k = known.get(stem(f)); return k && k[0] === f ? k[1] : null; };
   return {
-    photos: good.filter((f) => (RAW.test(f.name) ? of(f) : !known.has(stem(f)))).sort((a, b) => path(a).localeCompare(path(b), "en", { numeric: true }))
+    photos: good.filter((f) => (RAW.test(f.name) ? of(f) : !known.has(stem(f)) && !print(f))).sort((a, b) => path(a).localeCompare(path(b), "en", { numeric: true }))
       .map((f) => ({ file: f, name: f.name, raw: RAW.test(f.name), camera: RAW.test(f.name) ? of(f) : null, seed: seedOf(f.name, path(f), RAW.test(f.name)) })),
     instead: left.filter((r) => beside.has(r.stem)).length,
     left: left.filter((r) => !beside.has(r.stem)).sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true })).map(({ name, model }) => ({ name, model })),
